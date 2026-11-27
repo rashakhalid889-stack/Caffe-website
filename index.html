@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Roast | مقهى ومحمصة مختصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">☕ Velvet <span>Roast</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a>
+        <a href="#menu">قائمة المشروبات</a>
+        <a href="#about">قصتنا</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-icon" id="cartBtn" title="سلة الطلبات">
+          🛒 <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="btn-admin" id="openAdminBtn">⚙️ لوحة الأدمن</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="hero-tag">تحميص يومي طازج 100%</span>
+      <h1>ارتشف لحظاتك الدافئة مع أجود أنواع القهوة المختصة</h1>
+      <p>نختار حبوب البن بعناية من أفضل المزارع العالمية لنقدم لك كوباً متوازناً يجمع بين الغنى والنعومة.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">استكشف القائمة</a>
+        <a href="#about" class="btn-outline">تعرف علينا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>قائمة المشروبات والمخبوزات</h2>
+        <p>اختر مشروبك المفضل وأضفه إلى سلتك بضغطة زر</p>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-category="all">الكل</button>
+        <button class="filter-btn" data-category="hot">قهوة ساخنة</button>
+        <button class="filter-btn" data-category="cold">قهوة باردة</button>
+        <button class="filter-btn" data-category="dessert">حلويات ومخبوزات</button>
+      </div>
+
+      <!-- Menu Grid (Populated via JS) -->
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="تحضير القهوة" />
+      </div>
+      <div class="about-text">
+        <span class="sub-title">عن مقهانا</span>
+        <h2>شغف يبدأ من الحبة وينتهي بابتسامتك</h2>
+        <p>في <strong>Velvet Roast</strong> نؤمن أن القهوة ليست مجرد مشروب، بل تجربة متكاملة. فريقنا من الباريستا المحترفين يحرص على ضبط درجات الحرارة والاستخلاص بدقة متناهية.</p>
+        <ul class="features-list">
+          <li>✔️ حبوب بن عضوية محمصة أسبوعياً</li>
+          <li>✔️ خيارات حليب نباتي متنوعة</li>
+          <li>✔️ جلسات هادئة ومناسبة للعمل والدراسة</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>☕ Velvet Roast</h3>
+        <p>وجهتك الأولى لعشاق القهوة المختصة والمخبوزات الطازجة.</p>
+      </div>
+      <div>
+        <h4>ساعات العمل</h4>
+        <p>يومياً: 7:00 صباحاً - 12:00 منتصف الليل</p>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <p>📍 شارع التحرير، وسط البلد</p>
+        <p>📞 +20 100 000 0000</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Velvet Roast Café. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>🛒 سلة الطلبات</h3>
+        <button class="close-btn" id="closeCartBtn">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span>الإجمالي:</span>
+          <strong id="cartTotal">0 ج.م</strong>
+        </div>
+        <button class="btn-primary full-width" id="checkoutBtn">تأكيد الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <h2>⚙️ لوحة تحكم الأدمن</h2>
+        <button class="close-btn" id="closeAdminBtn">✕</button>
+      </div>
+
+      <!-- Login Screen -->
+      <div id="adminLoginView" class="admin-login">
+        <p>أدخل كلمة مرور الإدارة للدخول (كلمة المرور الافتراضية: <strong>admin123</strong>)</p>
+        <input type="password" id="adminPasswordInput" placeholder="كلمة المرور..." />
+        <button class="btn-primary" id="adminLoginSubmit">دخول</button>
+        <p class="error-msg" id="loginError"></p>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div id="adminDashboardView" class="admin-dashboard hidden">
+        <div class="admin-stats">
+          <div class="stat-card">
+            <span>إجمالي المنتجات</span>
+            <strong id="statTotalProducts">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>إجمالي الطلبات</span>
+            <strong id="statTotalOrders">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>إجمالي المبيعات</span>
+            <strong id="statTotalRevenue">0 ج.م</strong>
+          </div>
+        </div>
+
+        <!-- Add / Edit Product Form -->
+        <form id="productForm" class="admin-form">
+          <h3 id="formTitle">إضافة منتج جديد</h3>
+          <input type="hidden" id="editProductId" />
+          <div class="form-grid">
+            <input type="text" id="prodName" placeholder="اسم المنتج (مثال: سبانش لاتيه)" required />
+            <input type="number" id="prodPrice" placeholder="السعر (ج.م)" required min="1" />
+            <select id="prodCategory" required>
+              <option value="hot">قهوة ساخنة</option>
+              <option value="cold">قهوة باردة</option>
+              <option value="dessert">حلويات ومخبوزات</option>
+            </select>
+            <input type="url" id="prodImage" placeholder="رابط الصورة (URL)" required />
+          </div>
+          <input type="text" id="prodDesc" placeholder="وصف مختصر للمنتج..." required />
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="saveProdBtn">حفظ المنتج</button>
+            <button type="button" class="btn-outline hidden" id="cancelEditBtn">إلغاء التعديل</button>
+          </div>
+        </form>
+
+        <!-- Products Management Table -->
+        <div class="admin-table-wrapper">
+          <h3>إدارة المنتجات الحالية</h3>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>الصورة</th>
+                <th>الاسم</th>
+                <th>القسم</th>
+                <th>السعر</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
